@@ -17,14 +17,15 @@ Each median pools 30 trials per capture per mode. Within each ten-repeat set the
 - [Raw timings, profiler paths and ID checks](balanced.jsonl) contain 45 records with ten trials each. All 450 outputs match the stored ordered Top-512 indices. The harness field exact_dense compares against the first arm of that pass, which rotates. The capture comparison is independent of that ordering.
 - [Bit comparison](bits.jsonl) checks all 151,093,248 BF16 scores across the three full inputs against both the block kernel and the visibility-masked tiled result. Zero mismatches for both references.
 - [Computed statistics](summary.json) include all raw latency samples, pooled medians and aligned within-pass win counts. Delta is 100 times the ratio of medians minus 100. Wins and deltas are ordered against default, then block. Numbers apply to this run only.
-- The [three focused test modules](tests.txt) ran against the project's tiny-model reference setup including PyTorch 2.16.0. The public reference model code and tokenizer came from [DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017). No full model checkpoint was used.
+- The [three focused test modules](tests.txt) ran against the project's tiny-model reference setup including PyTorch 2.16.0. The public reference model code and tokenizer came from [DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017). The benchmarked commit is followed by a separate cleanup of one unused import in the same file. The three modules and the project Pyflakes command passed again after the cleanup.
 
 ## Reproduce the captures from this branch
 
 On an Apple M4 Max in a clean shell, use Git, Python 3.12 and uv. Run these commands from the root of this evidence branch. Run the last two commands into separate files to preserve the supplied evidence.
 
 ```sh
-git clone --depth 1 --single-branch --branch perf/m4-max-key32 https://github.com/wangruiping/DeepInfer-Mac.git source
+git clone --depth 2 --single-branch --branch perf/m4-max-key32 https://github.com/wangruiping/DeepInfer-Mac.git source
+git -C source checkout --detach d98c399cdfe93f5cce4f5b80f3eb3c3c327e330f
 git -C source rev-parse HEAD
 uv venv --python 3.12
 uv pip install mlx==0.33.0 mlx-metal==0.33.0 numpy==2.5.5
