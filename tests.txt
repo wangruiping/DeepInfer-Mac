@@ -1,0 +1,4 @@
+python -m pytest tests/test_m4_max_dense.py tests/test_parity.py tests/test_flash_indexer.py -q -ra --maxfail=3
+Reference code and tokenizer supplied. MLX memory/cache hints 8 GiB / 512 MiB.
+..............................................................           [100%]
+62 passed in 28.73s

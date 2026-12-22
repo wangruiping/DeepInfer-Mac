@@ -1,0 +1,6 @@
+source/
+data/
+.scratch/
+.venv/
+__pycache__/
+.ruff_cache/
